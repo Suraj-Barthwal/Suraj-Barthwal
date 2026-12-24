@@ -1,0 +1,30 @@
+name: Update profile cards
+
+on:
+  schedule:
+    - cron: "17 1 * * *" # every day, 06:47 in India
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: profile-cards
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch the numbers and draw the cards
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node update.mjs && node draw.mjs
+      - name: Save what changed
+        run: |
+          git add data.json cards
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update cards"
+          git push
