@@ -2,10 +2,8 @@
 
 <picture><source media="(max-width: 600px)" srcset="cards/hero-m.svg"><img src="cards/hero.svg" width="828" alt="Suraj Barthwal. Systems, storage engines, AI and interactive graphics. Third-year CSE, Graphic Era, Dehradun."></picture>
 
-<!-- Once your portfolio is online, put its address in these two links and remove the arrows around them:
-<a href="https://YOUR-SITE"><img src="cards/btn-portfolio.svg" height="42" alt="Portfolio"></a>
-<a href="https://YOUR-SITE/Suraj_Barthwal_Resume.pdf"><img src="cards/btn-resume.svg" height="42" alt="Resume"></a>
--->
+<a href="https://suraj-barthwal.vercel.app"><img src="cards/btn-portfolio.svg" height="42" alt="Portfolio"></a>
+<a href="https://suraj-barthwal.vercel.app/Suraj_Barthwal_Resume.pdf"><img src="cards/btn-resume.svg" height="42" alt="Resume"></a>
 <a href="https://linkedin.com/in/suraj-barthwal-3a3927212"><img src="cards/btn-linkedin.svg" height="42" alt="LinkedIn"></a>
 <a href="https://leetcode.com/u/Suraj_Barthwal/"><img src="cards/btn-leetcode.svg" height="42" alt="LeetCode"></a>
 <a href="mailto:barthwalsuraj3@gmail.com"><img src="cards/btn-email.svg" height="42" alt="Email"></a>
