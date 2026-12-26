@@ -1,8 +1,8 @@
 {
  "leetcode": {
   "count": {
-   "all": 351,
-   "easy": 152,
+   "all": 352,
+   "easy": 153,
    "medium": 145,
    "hard": 54
   },
@@ -166,7 +166,8 @@
    "2026-12-22": 1,
    "2026-12-23": 1,
    "2026-12-24": 2,
-   "2026-12-25": 1
+   "2026-12-25": 1,
+   "2026-12-26": 1
   },
   "contests": [
    {
@@ -205,10 +206,10 @@
   "rating": 1923,
   "top": 4.13,
   "badge": "Knight",
-  "date": "2026-12-25"
+  "date": "2026-12-26"
  },
  "github": {
-  "total": 603,
+  "total": 614,
   "days": {
    "2026-01-22": 2,
    "2026-02-16": 6,
@@ -314,31 +315,35 @@
    "2026-12-22": 4,
    "2026-12-23": 3,
    "2026-12-24": 16,
-   "2026-12-25": 7
+   "2026-12-25": 9,
+   "2026-12-26": 9
   },
   "pushed": {
    "flight-organization-system-admin": "2025-08-05",
    "Skill_Path": "2026-01-22",
-   "music-streaming-platform": "2026-12-18",
+   "music-streaming-platform": "2026-12-25",
    "Tetris_in_C": "2026-02-16",
    "ADOCX": "2026-10-19",
    "Sovereign-Agentic-AI-Workbench": "2026-09-22",
    "ML_Challenge": "2026-09-26",
-   "MotoResQ": "2026-11-11"
+   "MotoResQ": "2026-12-26"
   },
   "languages": {
    "C": 34049,
-   "Python": 72349,
-   "TypeScript": 246701,
-   "CSS": 71065,
-   "PowerShell": 20366,
+   "Python": 122344,
+   "Kotlin": 359103,
+   "TypeScript": 739548,
+   "CSS": 83798,
+   "JavaScript": 296641,
+   "PowerShell": 21702,
    "Java": 11269,
-   "JavaScript": 40856,
-   "Dockerfile": 971,
-   "HTML": 9126,
-   "C++": 126603,
-   "CMake": 4570
+   "HTML": 9883,
+   "Dockerfile": 3766,
+   "C++": 504489,
+   "CMake": 6612,
+   "PLpgSQL": 20240,
+   "Shell": 7814
   },
-  "date": "2026-12-25"
+  "date": "2026-12-26"
  }
 }
