@@ -9,7 +9,11 @@ export const me = {
   place: "Third-year CSE, Graphic Era, Dehradun",
 };
 
-/** art: which drawing in draw.mjs. color: taken from the project itself. */
+/**
+ * One entry per project card.
+ * file: name of the card. repo: the repo name, or "owner/name" when it is not under your account.
+ * art: a drawing in draw.mjs, or the name of your own file in art/ (art: "rocket" uses art/rocket.svg).
+ */
 export const projects = [
   { file: "harmonystream", repo: "music-streaming-platform", name: "HarmonyStream", about: ["Ad-free music streaming for the web,", "Windows and Mac."], tech: "React, Fastify, Electron", art: "wave", color: "#2fe6a3" },
   { file: "adocx", repo: "ADOCX", name: "ADOCX", about: ["A FAST '23 paper on RocksDB write", "stalls, rebuilt in C++."], tech: "C++17, RocksDB", art: "levels", color: "#8fb8ff" },
@@ -20,6 +24,8 @@ export const projects = [
   { file: "entity-resolution", repo: "ML_Challenge", name: "Entity Resolution", about: ["Spots the same business across three", "messy data sources."], tech: "Python, pandas, datasketch", art: "match", color: "#c9a7ff" },
   { file: "flight-system", repo: "flight-organization-system-admin", name: "Flight System", about: ["A command-line admin for flights,", "written by hand in modular C."], tech: "C", art: "board", color: "#ffd9a0" },
 ];
+
+export const fullName = (repo) => (repo.includes("/") ? repo : `${github}/${repo}`);
 
 export const stack = [
   ["languages", ["C++", "C", "Java", "Python", "TypeScript", "JavaScript", "SQL"]],

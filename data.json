@@ -209,7 +209,7 @@
   "date": "2026-12-27"
  },
  "github": {
-  "total": 628,
+  "total": 631,
   "days": {
    "2026-01-22": 2,
    "2026-02-16": 6,
@@ -317,24 +317,27 @@
    "2026-12-24": 16,
    "2026-12-25": 9,
    "2026-12-26": 21,
-   "2026-12-27": 2
+   "2026-12-27": 5
   },
   "pushed": {
-   "flight-organization-system-admin": "2025-08-05",
-   "Skill_Path": "2026-01-22",
    "music-streaming-platform": "2026-12-25",
-   "Tetris_in_C": "2026-02-16",
    "ADOCX": "2026-10-19",
    "Sovereign-Agentic-AI-Workbench": "2026-09-22",
+   "Tetris_in_C": "2026-02-16",
+   "MotoResQ": "2026-12-26",
+   "Skill_Path": "2026-01-22",
    "ML_Challenge": "2026-09-26",
-   "MotoResQ": "2026-12-26"
+   "flight-organization-system-admin": "2025-08-05"
+  },
+  "latest": {
+   "repo": "mohityadav24952-ai/Pecunor",
+   "at": "2026-12-26T16:28:56Z"
   },
   "languages": {
-   "C": 34049,
-   "Python": 122344,
    "Kotlin": 359103,
    "TypeScript": 739548,
    "CSS": 83798,
+   "Python": 122344,
    "JavaScript": 296641,
    "PowerShell": 21702,
    "Java": 11269,
@@ -342,6 +345,7 @@
    "Dockerfile": 3766,
    "C++": 504489,
    "CMake": 6612,
+   "C": 34049,
    "PLpgSQL": 20240,
    "Shell": 7814
   },

@@ -1,6 +1,6 @@
 /** Draws every card in cards/ from me.mjs and data.json. No packages needed: node draw.mjs */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { me, projects, stack } from "./me.mjs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { fullName, me, projects, stack } from "./me.mjs";
 
 const { github: gh, leetcode: lc } = JSON.parse(readFileSync("data.json", "utf8"));
 
@@ -44,14 +44,15 @@ function hero(m) {
   const back = range(9).map((i) => [mid + (i - 4) * 46 * s + 20, (112 - Math.abs(i - 4) * 21) * s, 13 * s]);
   const front = range(11).map((i) => [mid + (i - 5) * 38 * s, (150 - Math.abs(i - 5) * 27) * s, 10 * s]);
   const near = range(7).map((i) => [mid + (i - 3) * 62 * s - 12, (58 - Math.abs(i - 3) * 13) * s, 15 * s]);
-  const latest = projects.filter((p) => gh.pushed[p.repo]).sort((a, b) => gh.pushed[b.repo].localeCompare(gh.pushed[a.repo]))[0];
+  const name = projects.find((p) => fullName(p.repo).toLowerCase() === gh.latest.repo.toLowerCase())?.name ?? gh.latest.repo.split("/")[1];
+  const latest = `Latest push: ${name.length > 26 ? `${name.slice(0, 25)}…` : name}, ${nice(gh.latest.at.slice(0, 10))}`;
   const x = m ? 26 : 40;
   card(m ? "hero-m" : "hero", w, h, `${me.first} ${me.last}. ${me.line.join(" ")} ${me.place}.`,
     `<rect width="${w}" height="${h}" fill="url(#glow)"/>${layer(back, pool - 6, "l1", "#0b0c10", 0.32, 1)}${layer(front, pool + 5, "l2", "#050607", 0.95, 1.6)}${layer(near, pool + 20, "l3", "#020203", 0.55, 1.2)}`
     + big(x, m ? 88 : 112, m ? 78 : 92, me.first.toUpperCase()) + big(x, m ? 158 : 194, m ? 78 : 92, me.last.toUpperCase())
     + me.line.map((t, i) => mono(x, (m ? 194 : 232) + i * 21, m ? 14 : 15, t, "#d5d6da")).join("")
-    + (m ? mono(x, h - 36, 11.5, me.place, SOFT) + mono(x, h - 17, 11.5, `Latest push: ${latest.name}, ${nice(gh.pushed[latest.repo])}`, INK)
-      : mono(x, h - 20, 12, me.place, SOFT) + mono(w - 28, h - 20, 12, `Latest push: ${latest.name}, ${nice(gh.pushed[latest.repo])}`, INK, right)),
+    + (m ? mono(x, h - 36, 11.5, me.place, SOFT) + mono(x, h - 17, 11.5, latest, INK)
+      : mono(x, h - 20, 12, me.place, SOFT) + mono(w - 28, h - 20, 12, latest, INK, right)),
     {
       defs: `<radialGradient id="glow" cx="${n1(mid / w)}" cy=".62" r=".55"><stop offset="0" stop-color="#2b2e37"/><stop offset="1" stop-color="${BG}"/></radialGradient>`,
       css: `.l1,.l2,.l3{transform-box:fill-box;transform-origin:50% 100%;animation:b 7s ease-in-out infinite alternate}.l1{animation-duration:9s;animation-delay:-4s}.l3{animation-duration:5.5s;animation-delay:-2s}@keyframes b{0%{transform:scaleY(.86) translateX(-5px)}50%{transform:scaleY(1.05) translateX(3px)}100%{transform:scaleY(.94) translateX(6px)}}`,
@@ -151,10 +152,12 @@ function shell(m) {
 }
 
 /* ---------- 6. milestones, stamped like tickets ---------- */
+const PEAK = Math.max(...lc.contests.map((x) => x.rating));
+const MARKS = `Peak LeetCode rating ${PEAK}, ${lc.badge}. Team selected to represent the college at the Smart India Hackathon. More than 500 problems solved.`;
 function marks(m) {
-  const items = [[String(Math.max(...lc.contests.map((x) => x.rating))), "peak LeetCode rating,", `${lc.badge} badge`], ["SIH", "team selected to represent", "the college"], ["500+", "problems solved across", "coding platforms"]];
+  const items = [[String(PEAK), "peak LeetCode rating,", `${lc.badge} badge`], ["SIH", "team selected to represent", "the college"], ["500+", "problems solved across", "coding platforms"]];
   const w = m ? 412 : 840, cell = m ? 92 : 112, h = m ? cell * 3 : cell;
-  card(m ? "marks-m" : "marks", w, h, "LeetCode Knight. Team selected to represent the college at the Smart India Hackathon. More than 500 problems solved.",
+  card(m ? "marks-m" : "marks", w, h, MARKS,
     items.map(([a, b, c], i) => {
       const x = m ? 0 : i * 280, y = m ? i * cell : 0, tx = x + (m ? 156 : 0), fold = m ? `M14 ${y}H${w - 14}` : `M${x} 14V${h - 14}`;
       return (i ? `<path d="${fold}" stroke="#4a4d57" stroke-dasharray="2 6" stroke-linecap="round"/>` : "")
@@ -186,13 +189,26 @@ const MOVES = {
   board: ".flap{animation:a 7s steps(1) infinite}@keyframes a{0%,96%{opacity:1}97%{opacity:.25}98.5%{opacity:.7}}",
   flow: ".flow{stroke-dasharray:5 5;animation:a 1.4s linear infinite}@keyframes a{to{stroke-dashoffset:-20}}.pulse{animation:q 1.8s ease-in-out infinite alternate}@keyframes q{to{opacity:.35}}.wave{transform-box:fill-box;transform-origin:center;animation:o 3.5s ease-out infinite}@keyframes o{from{transform:scale(.1)}to{transform:none;opacity:0}}",
 };
+/** Your own drawing from art/<name>.svg, checked so that a bad file stops here with a reason instead of breaking the card. */
+function ownArt(name) {
+  const file = `art/${name}.svg`, stop = (why) => { throw new Error(`${file}: ${why}`); };
+  if (!existsSync(file)) stop(`not found. Add that file, or use one of: ${Object.keys(arts).join(", ")}`);
+  const [, attrs, body] = readFileSync(file, "utf8").match(/<svg\b([^>]*)>([\s\S]*)<\/svg>/) ?? stop("has no <svg> in it");
+  const box = attrs.match(/viewBox="([^"]+)"/)?.[1] ?? stop('needs viewBox="0 0 412 160"');
+  if (/<script|<foreignObject|\son\w+=/i.test(body)) stop("GitHub blocks scripts and foreignObject; use CSS animation");
+  if (/(?:href\s*=\s*["']|url\(\s*["']?|@import\s*["']?)\s*(?:https?:)?\/\//i.test(body)) stop("GitHub blocks files loaded from other sites");
+  const taken = body.match(/\bid="(k|art|tint|chrome)"/);
+  if (taken) stop(`id ${taken[1]} is used by the card; rename it`);
+  const keep = [...attrs.matchAll(/\s(?:fill|stroke|stroke-[a-z]+|font-[a-z]+)="[^"]*"/g)].map((x) => x[0]).join("");
+  return `<svg width="412" height="160" viewBox="${box}"${keep}>${body}</svg>`;
+}
 function project(p) {
-  const w = 412, h = 290;
+  const w = 412, h = 290, own = !Object.hasOwn(arts, p.art);
   card(p.file, w, h, `${p.name}: ${p.about.join(" ")} ${p.tech}.`,
-    `<rect width="${w}" height="160" fill="url(#tint)"/><g clip-path="url(#art)">${arts[p.art](p.color)}</g><path d="M0 160H${w}" stroke="${LINE}"/>`
+    `<rect width="${w}" height="160" fill="url(#tint)"/><g clip-path="url(#art)">${own ? ownArt(p.art) : arts[p.art](p.color)}</g><path d="M0 160H${w}" stroke="${LINE}"/>`
     + big(24, 197, 28, p.name) + p.about.map((t, i) => mono(24, 220 + i * 18, 12.5, t)).join("")
     + mono(24, 270, 11.5, p.tech, p.color) + (gh.pushed[p.repo] ? mono(w - 24, 270, 11, nice(gh.pushed[p.repo]), DIM, right) : ""),
-    { css: MOVES[p.art] ?? MOVES.flow, defs: `<clipPath id="art"><rect width="412" height="160"/></clipPath><linearGradient id="tint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.color}" stop-opacity=".1"/><stop offset="1" stop-color="${p.color}" stop-opacity=".01"/></linearGradient>` });
+    { css: own ? "" : MOVES[p.art] ?? MOVES.flow, defs: `<clipPath id="art"><rect width="412" height="160"/></clipPath><linearGradient id="tint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.color}" stop-opacity=".1"/><stop offset="1" stop-color="${p.color}" stop-opacity=".01"/></linearGradient>` });
 }
 
 /* ---------- 8. buttons ---------- */
@@ -207,4 +223,15 @@ rating();
 languages();
 projects.forEach(project);
 for (const [f, l] of [["btn-portfolio", "Portfolio"], ["btn-resume", "Resume"], ["btn-linkedin", "LinkedIn"], ["btn-leetcode", "LeetCode"], ["btn-email", "Email"]]) button(f, l);
+
+/* ---------- 9. the parts of README.md that follow me.mjs and data.json ---------- */
+function fill(text, name, body) {
+  const [a, b] = [`<!-- ${name}:start -->`, `<!-- ${name}:end -->`], i = text.indexOf(a), j = text.indexOf(b);
+  if (i < 0 || j < i) throw new Error(`README.md: the ${a} and ${b} lines are missing`);
+  return `${text.slice(0, i + a.length)}\n${body}\n${text.slice(j)}`;
+}
+let readme = readFileSync("README.md", "utf8").replaceAll("\r\n", "\n");
+readme = fill(readme, "marks", `<picture><source media="(max-width: 600px)" srcset="cards/marks-m.svg"><img src="cards/marks.svg" width="828" alt="${esc(MARKS)}"></picture>`);
+readme = fill(readme, "projects", projects.map((p) => `<a href="https://github.com/${fullName(p.repo)}"><img src="cards/${p.file}.svg" width="412" alt="${esc(`${p.name}: ${p.about.join(" ")}`)}"></a>`).join("\n"));
+writeFileSync("README.md", readme);
 console.log("cards drawn");
